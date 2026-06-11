@@ -1,0 +1,1372 @@
+﻿<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>입주 혜택 | iloom 일룸</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --red: #c80a1e;
+      --red-dark: #a5081a;
+      --text: #333333;
+      --muted: #888888;
+      --line: #e5e0db;
+      --bg: #ffffff;
+      --warm: #f8f5f2;
+      --warm2: #ede9e4;
+      --radius: 4px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+    /* ===== SITE HEADER (일룸 공식몰 한줄 GNB) ===== */
+    .site-header {
+      background: #fff;
+      border-bottom: 1px solid var(--line);
+      position: sticky; top: 0; z-index: 200;
+    }
+    .gnb-bar {
+      display: flex; align-items: center;
+      height: 100px;
+      position: relative;
+    }
+
+    /* 좌측: 햄버거 + 카테고리 메뉴 */
+    .gnb-left {
+      display: flex; align-items: center;
+      gap: 0; flex: 1; overflow: hidden;
+    }
+    .gnb-hamburger {
+      display: flex; align-items: center; justify-content: center;
+      width: 40px; height: 54px; flex-shrink: 0;
+      background: none; border: none; cursor: pointer; color: var(--text);
+      font-size: 20px; padding: 0 8px 0 0;
+    }
+    .gnb-hamburger:hover { color: var(--red); }
+    .gnb-cat { display: flex; list-style: none; align-items: center; }
+    .gnb-cat > li { position: relative; }
+    .gnb-cat > li > a {
+      display: flex; align-items: center; height: 100px;
+      padding: 0 12px;
+      font-size: 13.5px; font-weight: 700; color: var(--text);
+      white-space: nowrap;
+    }
+    .gnb-cat > li > a:hover { color: var(--red); }
+    .gnb-cat > li.active > a { color: var(--red); font-weight: 700; }
+
+    /* 중앙 로고 (절대 중앙 배치) */
+    .gnb-logo {
+      position: absolute; left: 50%; top: 50%;
+      transform: translate(-50%, -50%);
+      display: flex; align-items: center;
+      pointer-events: none;
+    }
+    .gnb-logo a { pointer-events: auto; display: flex; }
+    .gnb-logo img { height: 96px; width: auto; display: block; }
+
+    /* 우측: 유틸 링크 + 아이콘 */
+    .gnb-right {
+      display: flex; align-items: center;
+      gap: 14px; flex: 1; justify-content: flex-end;
+      font-size: 13px; color: var(--muted);
+      flex-shrink: 0;
+    }
+    .gnb-right a { white-space: nowrap; }
+    .gnb-right a:hover { color: var(--text); }
+    .gnb-right a.active-util { color: var(--red); font-weight: 600; }
+    .gnb-icon-btn {
+      background: none; border: none; cursor: pointer;
+      color: var(--text); display: flex; align-items: center;
+      padding: 0;
+    }
+    .gnb-icon-btn:hover { color: var(--red); }
+
+    /* 드롭다운 */
+    .gnb-dropdown {
+      display: none;
+      position: absolute; top: 54px; left: 0; right: 0;
+      background: #fff;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 14px 0; z-index: 300;
+    }
+    .gnb-cat > li:hover .gnb-dropdown { display: block; }
+    .gnb-dropdown ul {
+      display: flex; flex-wrap: wrap; list-style: none;
+      gap: 2px; padding: 0 12px;
+    }
+    .gnb-dropdown ul li a {
+      display: block; padding: 5px 10px;
+      font-size: 13px; color: var(--muted);
+    }
+    .gnb-dropdown ul li a:hover { color: var(--red); }
+    .breadcrumb { background: var(--warm); border-bottom: 1px solid var(--line); }
+    .breadcrumb ul {
+      display: flex; list-style: none; gap: 6px;
+      padding: 10px 0; font-size: 12px; color: var(--muted);
+    }
+    .breadcrumb li + li::before { content: '>'; margin-right: 6px; }
+    .breadcrumb li.current { color: var(--text); font-weight: 500; }
+
+    /* ===== HERO ===== */
+    .hero {
+      position: relative;
+      background: linear-gradient(135deg, #1a1209 0%, #2d1a0d 50%, #1a1209 100%);
+      min-height: 480px; display: flex; align-items: center; overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 55% 70% at 75% 50%, rgba(200,10,30,0.18), transparent),
+        radial-gradient(ellipse 40% 60% at 15% 80%, rgba(255,200,100,0.06), transparent);
+    }
+    .hero-inner {
+      position: relative; z-index: 1; padding: 64px 0;
+      display: flex; align-items: center;
+      justify-content: space-between; gap: 48px;
+    }
+    .hero-text { flex: 1; max-width: 520px; }
+    .hero-illust { flex-shrink: 0; width: 460px; }
+    .hero-illust svg { width: 100%; height: auto; display: block; }
+    @media (max-width: 1024px) { .hero-illust { width: 340px; } }
+    @media (max-width: 768px) { .hero-illust { display: none; } }
+    .hero-tag {
+      display: inline-block;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px; font-weight: 600; letter-spacing: 0.15em;
+      color: var(--red);
+      background: rgba(200,10,30,0.12);
+      border: 1px solid rgba(200,10,30,0.35);
+      padding: 6px 14px; border-radius: 2px; margin-bottom: 22px;
+    }
+    .hero h1 {
+      font-size: clamp(28px, 4vw, 50px);
+      font-weight: 700; color: #fff;
+      line-height: 1.18; letter-spacing: -0.03em; margin-bottom: 16px;
+    }
+    .hero h1 em { font-style: normal; color: var(--red); }
+    .hero-sub {
+      font-size: 15px; color: rgba(255,255,255,0.6);
+      margin-bottom: 36px; max-width: 460px; line-height: 1.8;
+    }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 14px 28px; font-size: 14px; font-weight: 600;
+      border-radius: var(--radius); cursor: pointer; border: none;
+      transition: 0.18s ease; letter-spacing: 0.02em;
+      font-family: 'Noto Sans KR', sans-serif;
+    }
+    .btn-primary { background: var(--red); color: #fff; }
+    .btn-primary:hover { background: var(--red-dark); }
+    .btn-outline { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,0.4); }
+    .btn-outline:hover { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.8); }
+    .hero-stats {
+      display: flex; gap: 32px; margin-top: 36px;
+      padding-top: 28px; border-top: 1px solid rgba(255,255,255,0.12);
+      flex-wrap: wrap;
+    }
+    .hero-stat-num {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 28px; font-weight: 700; color: #fff; letter-spacing: -0.02em;
+    }
+    .hero-stat-num small { font-size: 14px; font-weight: 400; margin-left: 2px; color: rgba(255,255,255,0.7); }
+    .hero-stat-label { font-size: 12px; color: rgba(255,255,255,0.45); margin-top: 4px; }
+
+    /* ===== SECTION COMMON ===== */
+    .section { padding: 68px 0; }
+    .section + .section { border-top: 1px solid var(--line); }
+    .section-bg { background: var(--warm); }
+    .section-head { margin-bottom: 36px; }
+    .section-tag {
+      display: block;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px; font-weight: 600; letter-spacing: 0.15em;
+      color: var(--red); margin-bottom: 10px;
+    }
+    .section-head h2 {
+      font-size: clamp(20px, 2.5vw, 28px);
+      font-weight: 700; letter-spacing: -0.03em;
+    }
+    .section-head p { margin-top: 8px; font-size: 14px; color: var(--muted); line-height: 1.7; }
+
+    /* ===== 월별 탭 + 아파트 카드 ===== */
+    .month-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 28px; }
+    .month-tab {
+      padding: 9px 22px; border: 1px solid var(--line); border-radius: 2px;
+      background: #fff; font-size: 13px; font-weight: 500; cursor: pointer;
+      transition: 0.15s; color: var(--muted); font-family: 'Noto Sans KR', sans-serif;
+    }
+    .month-tab:hover { border-color: var(--red); color: var(--red); }
+    .month-tab.active { background: var(--red); color: #fff; border-color: var(--red); font-weight: 700; }
+    .month-tab.past { background: var(--warm); color: var(--muted); }
+
+    .apt-panel { display: none; }
+    .apt-panel.active { display: block; }
+    .apt-count-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 16px; font-size: 13px; color: var(--muted);
+    }
+    .apt-count-bar strong { color: var(--text); }
+    .apt-card-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+    }
+    .apt-card {
+      background: #fff; border: 1px solid var(--line);
+      border-radius: var(--radius); padding: 16px 18px;
+      display: flex; flex-direction: column; gap: 5px;
+      transition: 0.15s;
+    }
+    .apt-card:hover { border-color: var(--red); box-shadow: 0 2px 12px rgba(200,10,30,0.07); }
+    .apt-card-name { font-size: 14px; font-weight: 700; color: var(--text); line-height: 1.45; }
+    .apt-card-loc { font-size: 12px; color: var(--muted); }
+    .apt-card-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-top: 6px; padding-top: 8px; border-top: 1px solid var(--warm2);
+    }
+    .apt-card-badge {
+      font-size: 11px; font-weight: 700; color: var(--red);
+      font-family: 'Montserrat', sans-serif;
+    }
+    .apt-card-tag {
+      font-size: 11px; color: var(--muted);
+      background: var(--warm); padding: 2px 7px; border-radius: 2px;
+    }
+    @media (max-width: 900px) { .apt-card-grid { grid-template-columns: repeat(2,1fr); } }
+    @media (max-width: 480px) { .apt-card-grid { grid-template-columns: 1fr; } }
+
+    /* ===== 혜택 서브타이틀 ===== */
+    .benefit-subtitle {
+      display: flex; align-items: center; gap: 12px;
+      margin-bottom: 20px;
+    }
+    .benefit-subtitle-num {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
+      color: #fff; background: var(--red);
+      padding: 5px 12px; border-radius: 2px;
+      white-space: nowrap;
+    }
+    .benefit-subtitle-text {
+      font-size: 16px; font-weight: 700; color: var(--text);
+      letter-spacing: -0.02em;
+    }
+
+    /* ===== 공통 지급 안내 카드 ===== */
+    .point-guide-card {
+      margin-top: 40px;
+      background: var(--warm); border-radius: var(--radius);
+      border: 1px solid var(--line);
+      padding: 36px; text-align: center;
+    }
+    .point-guide-title {
+      font-size: 22px; color: var(--text);
+      letter-spacing: -0.02em; margin-bottom: 10px;
+    }
+    .point-guide-title strong { font-weight: 900; }
+    .point-guide-sub {
+      font-size: 15px; color: var(--text); margin-bottom: 24px;
+      font-weight: 500;
+    }
+    .point-logos {
+      display: inline-flex; align-items: center; gap: 0;
+      background: #fff; border-radius: var(--radius);
+      border: 1px solid var(--line);
+      padding: 20px 36px; margin-bottom: 20px;
+      gap: 16px;
+    }
+    .point-logo {
+      display: flex; align-items: center; gap: 3px;
+      font-size: 18px;
+    }
+    .point-logo-divider {
+      width: 1px; height: 24px; background: var(--line);
+    }
+    .point-guide-desc {
+      font-size: 14px; color: var(--muted); line-height: 1.8;
+    }
+
+    /* ===== 가구x가전 혜택 ===== */
+    .collab-banner {
+      background: var(--text); border-radius: var(--radius);
+      padding: 28px 32px; margin-top: 40px;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 24px; flex-wrap: wrap;
+    }
+    .collab-badge {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px; font-weight: 700; letter-spacing: 0.12em;
+      color: var(--red); margin-bottom: 10px;
+    }
+    .collab-title {
+      font-size: 22px; font-weight: 700; color: #fff;
+      letter-spacing: -0.02em; line-height: 1.3;
+    }
+    .collab-title span { color: var(--red); }
+    .collab-cond {
+      font-size: 13px; color: rgba(255,255,255,0.55);
+      margin-top: 8px; line-height: 1.7;
+    }
+    .collab-tiers {
+      display: flex; gap: 12px; flex-wrap: wrap;
+    }
+    .collab-tier {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: var(--radius);
+      padding: 16px 22px; text-align: center; min-width: 110px;
+    }
+    .collab-tier-label {
+      font-size: 12px; color: rgba(255,255,255,0.5); margin-bottom: 6px;
+    }
+    .collab-tier-amount {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 22px; font-weight: 700; color: #fff;
+      letter-spacing: -0.02em; line-height: 1;
+    }
+    .collab-tier-amount small { font-size: 13px; font-weight: 400; margin-left: 2px; }
+    .collab-points {
+      display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap;
+    }
+    .collab-point-chip {
+      font-size: 11px; padding: 4px 10px;
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 2px; color: rgba(255,255,255,0.6);
+    }
+
+    /* ===== BENEFIT CARDS ===== */
+    .benefit-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 20px; }
+    .benefit-card {
+      border: 1px solid var(--line); background: #fff;
+      padding: 28px 24px; border-radius: var(--radius);
+      position: relative; overflow: hidden;
+    }
+    .benefit-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0;
+      height: 3px; background: var(--red);
+    }
+    .benefit-num {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px; font-weight: 600; color: var(--red);
+      letter-spacing: 0.1em; margin-bottom: 16px;
+    }
+    .benefit-title { font-size: 14px; font-weight: 500; color: var(--muted); margin-bottom: 10px; }
+    .benefit-value {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 42px; font-weight: 700; color: var(--text);
+      letter-spacing: -0.03em; line-height: 1;
+    }
+    .benefit-value small { font-size: 18px; font-weight: 500; vertical-align: bottom; margin-left: 4px; }
+    .benefit-note {
+      font-size: 12px; color: var(--muted); margin-top: 14px;
+      padding-top: 14px; border-top: 1px solid var(--warm2);
+      line-height: 1.6;
+    }
+    @media (max-width: 900px) { .benefit-grid { grid-template-columns: repeat(2,1fr); } }
+    @media (max-width: 480px) { .benefit-grid { grid-template-columns: 1fr; } }
+
+    /* ===== APARTMENT LIST ===== */
+    .apt-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 10px; }
+    .apt-item {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 20px;
+      border: 1px solid var(--line); border-radius: var(--radius);
+      background: #fff; cursor: pointer;
+      transition: 0.15s ease; width: 100%;
+      font-family: 'Noto Sans KR', sans-serif; text-align: left;
+    }
+    .apt-item:hover { border-color: var(--red); background: #fff8f8; }
+    .apt-item:hover .apt-arrow { color: var(--red); }
+    .apt-name { font-size: 14px; font-weight: 500; color: var(--text); }
+    .apt-label { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .apt-arrow { font-size: 20px; color: var(--line); font-weight: 300; flex-shrink: 0; }
+    @media (max-width: 640px) { .apt-grid { grid-template-columns: 1fr; } }
+
+    /* ===== 공동구매 규칙 ===== */
+    .coop-rules { display: grid; grid-template-columns: repeat(4,1fr); gap: 16px; margin-bottom: 32px; }
+    .coop-rule {
+      background: #fff; border: 1px solid var(--line);
+      border-radius: var(--radius); padding: 22px 16px; text-align: center;
+    }
+    .coop-rule-num {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 26px; font-weight: 700; color: var(--red); letter-spacing: -0.02em;
+    }
+    .coop-rule-num small { font-size: 14px; }
+    .coop-rule-unit { font-size: 12px; color: var(--muted); margin: 4px 0 12px; }
+    .coop-rule-benefit {
+      font-size: 14px; font-weight: 700; color: var(--text);
+      padding-top: 12px; border-top: 1px solid var(--warm2);
+    }
+    .coop-rule-note { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    @media (max-width: 768px) { .coop-rules { grid-template-columns: repeat(2,1fr); } }
+
+    .info-box {
+      background: var(--warm); border: 1px solid var(--line);
+      border-radius: var(--radius); padding: 14px 18px;
+      font-size: 13px; color: var(--muted); margin-bottom: 20px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .info-box::before { content: 'ℹ'; font-size: 14px; color: var(--red); font-weight: 700; flex-shrink: 0; }
+
+    /* ===== STEPS ===== */
+    .steps-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; margin-bottom: 32px; }
+    .step-item { display: flex; gap: 16px; align-items: flex-start; }
+    .step-num {
+      flex-shrink: 0; width: 36px; height: 36px;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--red); color: #fff;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 14px; font-weight: 700; border-radius: 50%;
+    }
+    .step-content h3 { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+    .step-content p { font-size: 13px; color: var(--muted); line-height: 1.7; }
+    @media (max-width: 768px) { .steps-grid { grid-template-columns: 1fr; } }
+
+    .reward-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 16px; }
+    .reward-card {
+      background: #fff; border: 1px solid var(--line);
+      border-radius: var(--radius); padding: 22px 24px;
+    }
+    .reward-card h4 {
+      font-size: 14px; font-weight: 700; margin-bottom: 14px;
+      padding-bottom: 12px; border-bottom: 1px solid var(--line);
+    }
+    .reward-card ul { list-style: none; }
+    .reward-card li {
+      font-size: 13px; color: var(--muted);
+      padding: 5px 0 5px 16px; position: relative; line-height: 1.6;
+    }
+    .reward-card li::before {
+      content: ''; position: absolute; left: 0; top: 11px;
+      width: 5px; height: 1px; background: var(--red);
+    }
+    @media (max-width: 640px) { .reward-grid { grid-template-columns: 1fr; } }
+
+    /* ===== 지급 안내 ===== */
+    .notice-list { list-style: none; }
+    .notice-list li {
+      font-size: 14px; color: var(--text);
+      padding: 16px 0 16px 20px;
+      border-bottom: 1px solid var(--warm2);
+      position: relative; line-height: 1.7;
+    }
+    .notice-list li::before {
+      content: ''; position: absolute; left: 0; top: 24px;
+      width: 6px; height: 6px; border-radius: 50%; background: var(--red);
+    }
+
+    /* ===== FAQ ===== */
+    .faq-list { border-top: 2px solid var(--text); }
+    .faq-item { border-bottom: 1px solid var(--line); }
+    .faq-btn {
+      width: 100%; display: flex; align-items: center;
+      justify-content: space-between; padding: 20px 0;
+      background: none; border: none; cursor: pointer;
+      text-align: left; gap: 20px;
+    }
+    .faq-q { display: flex; align-items: center; gap: 14px; }
+    .faq-q-mark {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 15px; font-weight: 700; color: var(--red); flex-shrink: 0;
+    }
+    .faq-q-text { font-size: 15px; font-weight: 500; color: var(--text); }
+    .faq-icon {
+      width: 24px; height: 24px;
+      border: 1px solid var(--line); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; transition: 0.2s; font-size: 16px;
+      color: var(--muted); line-height: 1;
+    }
+    .faq-item.open .faq-icon { background: var(--text); color: #fff; border-color: var(--text); transform: rotate(45deg); }
+    .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.25s ease; }
+    .faq-answer-inner {
+      padding: 0 0 22px 30px;
+      font-size: 14px; color: var(--muted); line-height: 1.8;
+    }
+    .faq-item.open .faq-answer { max-height: 300px; }
+
+    /* ===== FOOTER ===== */
+    .site-footer {
+      background: #1a1209; color: rgba(255,255,255,0.4);
+      padding: 44px 0; font-size: 12px; line-height: 1.9;
+    }
+    .footer-inner { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; align-items: flex-start; }
+    .footer-logo { margin-bottom: 12px; }
+    .footer-logo img { height: 22px; width: auto; display: block; filter: brightness(0) invert(1); }
+    .footer-links { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 10px; }
+    .footer-links a { color: rgba(255,255,255,0.5); }
+    .footer-links a:hover { color: #fff; }
+  </style>
+</head>
+<body>
+
+<!-- ===== SITE HEADER (일룸 공식몰 한줄 GNB) ===== -->
+<header class="site-header">
+  <div class="gnb-bar" style="padding: 0 20px;">
+
+      <!-- 좌측: 햄버거 + 카테고리 메뉴 -->
+      <div class="gnb-left">
+        <button class="gnb-hamburger" type="button" aria-label="전체메뉴">&#9776;</button>
+        <ul class="gnb-cat">
+          <li>
+            <a href="#">침실</a>
+            <div class="gnb-dropdown"><ul>
+              <li><a href="#">침대</a></li><li><a href="#">매트리스</a></li>
+              <li><a href="#">드레스룸</a></li><li><a href="#">수납장</a></li><li><a href="#">화장대</a></li>
+            </ul></div>
+          </li>
+          <li>
+            <a href="#">옷장</a>
+            <div class="gnb-dropdown"><ul>
+              <li><a href="#">붙박이장</a></li><li><a href="#">이동식 옷장</a></li>
+            </ul></div>
+          </li>
+          <li>
+            <a href="#">거실</a>
+            <div class="gnb-dropdown"><ul>
+              <li><a href="#">소파</a></li><li><a href="#">테이블</a></li><li><a href="#">거실장</a></li>
+            </ul></div>
+          </li>
+          <li>
+            <a href="#">주방</a>
+            <div class="gnb-dropdown"><ul>
+              <li><a href="#">식탁</a></li><li><a href="#">식탁의자</a></li><li><a href="#">수납</a></li>
+            </ul></div>
+          </li>
+          <li>
+            <a href="#">키즈룸</a>
+            <div class="gnb-dropdown"><ul>
+              <li><a href="#">침대</a></li><li><a href="#">책상</a></li><li><a href="#">수납</a></li>
+            </ul></div>
+          </li>
+          <li>
+            <a href="#">학생방</a>
+            <div class="gnb-dropdown"><ul>
+              <li><a href="#">책상</a></li><li><a href="#">의자</a></li><li><a href="#">책장</a></li>
+            </ul></div>
+          </li>
+          <li>
+            <a href="#">서재</a>
+            <div class="gnb-dropdown"><ul>
+              <li><a href="#">책상</a></li><li><a href="#">책장</a></li><li><a href="#">의자</a></li>
+            </ul></div>
+          </li>
+          <li><a href="#">조명</a></li>
+          <li><a href="#">펫</a></li>
+          <li><a href="#">매거진</a></li>
+          <li><a href="#">아울렛</a></li>
+        </ul>
+      </div>
+
+      <!-- 중앙: 로고 (절대 중앙) -->
+      <div class="gnb-logo">
+        <a href="https://www.iloom.com/">
+          <img src="iloom/iloom LOGO_Black, White/iloom_logo_transparent.png" alt="iloom">
+        </a>
+      </div>
+
+      <!-- 우측: 유틸 + 검색 + 장바구니 -->
+      <div class="gnb-right">
+        <a href="#" class="active-util">입주</a>
+        <a href="#">이벤트</a>
+        <a href="#">로그인</a>
+        <a href="#">회원가입</a>
+        <a href="#">주문/배송</a>
+        <a href="#">고객지원</a>
+        <a href="#">매장안내</a>
+        <button class="gnb-icon-btn" type="button" aria-label="검색">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+        <button class="gnb-icon-btn" type="button" aria-label="장바구니">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+        </button>
+      </div>
+
+    </div>
+</header>
+
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="wrap hero-inner">
+
+    <!-- 텍스트 영역 -->
+    <div class="hero-text">
+      <span class="hero-tag">2026.03 — 2027.03 · MOVE-IN SPECIAL</span>
+      <h1>새로운 공간의 시작,<br><em>일룸과 함께</em></h1>
+      <p class="hero-sub">
+        신규 아파트 입주 고객을 위한 특별 혜택을 안내드립니다.<br>
+        구매 금액별 혜택부터 LG전자 가전 추가 혜택까지 확인해 보세요.
+      </p>
+      <div class="hero-stats">
+        <div>
+          <div class="hero-stat-num">300<small>만원~</small></div>
+          <div class="hero-stat-label">혜택 시작 구매 금액</div>
+        </div>
+        <div>
+          <div class="hero-stat-num">90<small>만원</small></div>
+          <div class="hero-stat-label">최대 혜택 금액</div>
+        </div>
+        <div>
+          <div class="hero-stat-num">3<small>가지</small></div>
+          <div class="hero-stat-label">나에게 맞는 포인트 선택</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 아파트 라인아트 일러스트 -->
+    <div class="hero-illust">
+      <svg viewBox="0 0 460 380" xmlns="http://www.w3.org/2000/svg" fill="none">
+        <defs>
+          <linearGradient id="fadeUp" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="white" stop-opacity="0.75"/>
+            <stop offset="100%" stop-color="white" stop-opacity="0.15"/>
+          </linearGradient>
+          <linearGradient id="fadeUpRed" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#c80a1e" stop-opacity="0.8"/>
+            <stop offset="100%" stop-color="#c80a1e" stop-opacity="0.2"/>
+          </linearGradient>
+        </defs>
+
+        <!-- ── 빌딩 A (좌측, 낮음) ── -->
+        <rect x="14" y="148" width="76" height="220" stroke="url(#fadeUp)" stroke-width="1.5"/>
+        <!-- 창문 격자 A: 3열 × 7행 -->
+        <g stroke="rgba(255,255,255,0.28)" stroke-width="1">
+          <!-- col 1 -->
+          <rect x="22" y="162" width="14" height="10"/><rect x="22" y="180" width="14" height="10"/>
+          <rect x="22" y="198" width="14" height="10"/><rect x="22" y="216" width="14" height="10"/>
+          <rect x="22" y="234" width="14" height="10"/><rect x="22" y="252" width="14" height="10"/>
+          <rect x="22" y="270" width="14" height="10"/>
+          <!-- col 2 -->
+          <rect x="43" y="162" width="14" height="10"/><rect x="43" y="180" width="14" height="10"/>
+          <rect x="43" y="198" width="14" height="10"/><rect x="43" y="216" width="14" height="10"/>
+          <rect x="43" y="234" width="14" height="10"/><rect x="43" y="252" width="14" height="10"/>
+          <rect x="43" y="270" width="14" height="10"/>
+          <!-- col 3 -->
+          <rect x="64" y="162" width="14" height="10"/><rect x="64" y="180" width="14" height="10"/>
+          <rect x="64" y="198" width="14" height="10"/><rect x="64" y="216" width="14" height="10"/>
+          <rect x="64" y="234" width="14" height="10"/><rect x="64" y="252" width="14" height="10"/>
+          <rect x="64" y="270" width="14" height="10"/>
+        </g>
+        <!-- 불 켜진 창문 A (포인트) -->
+        <rect x="43" y="216" width="14" height="10" fill="rgba(255,230,140,0.35)" stroke="rgba(255,220,100,0.5)" stroke-width="1"/>
+        <rect x="22" y="252" width="14" height="10" fill="rgba(255,230,140,0.25)" stroke="rgba(255,220,100,0.4)" stroke-width="1"/>
+        <!-- 옥상 -->
+        <line x1="14" y1="148" x2="90" y2="148" stroke="rgba(255,255,255,0.5)" stroke-width="1.5"/>
+        <rect x="34" y="136" width="12" height="12" stroke="rgba(255,255,255,0.35)" stroke-width="1"/>
+        <line x1="40" y1="136" x2="40" y2="120" stroke="rgba(255,255,255,0.25)" stroke-width="1"/>
+
+        <!-- ── 빌딩 B (중앙, 가장 높음) ── -->
+        <rect x="118" y="28" width="110" height="340" stroke="url(#fadeUp)" stroke-width="1.8"/>
+        <!-- 창문 격자 B: 4열 × 12행 -->
+        <g stroke="rgba(255,255,255,0.25)" stroke-width="1">
+          <rect x="127" y="44" width="18" height="12"/><rect x="152" y="44" width="18" height="12"/>
+          <rect x="177" y="44" width="18" height="12"/><rect x="202" y="44" width="18" height="12"/>
+          <rect x="127" y="64" width="18" height="12"/><rect x="152" y="64" width="18" height="12"/>
+          <rect x="177" y="64" width="18" height="12"/><rect x="202" y="64" width="18" height="12"/>
+          <rect x="127" y="84" width="18" height="12"/><rect x="152" y="84" width="18" height="12"/>
+          <rect x="177" y="84" width="18" height="12"/><rect x="202" y="84" width="18" height="12"/>
+          <rect x="127" y="104" width="18" height="12"/><rect x="152" y="104" width="18" height="12"/>
+          <rect x="177" y="104" width="18" height="12"/><rect x="202" y="104" width="18" height="12"/>
+          <rect x="127" y="124" width="18" height="12"/><rect x="152" y="124" width="18" height="12"/>
+          <rect x="177" y="124" width="18" height="12"/><rect x="202" y="124" width="18" height="12"/>
+          <rect x="127" y="144" width="18" height="12"/><rect x="152" y="144" width="18" height="12"/>
+          <rect x="177" y="144" width="18" height="12"/><rect x="202" y="144" width="18" height="12"/>
+          <rect x="127" y="164" width="18" height="12"/><rect x="152" y="164" width="18" height="12"/>
+          <rect x="177" y="164" width="18" height="12"/><rect x="202" y="164" width="18" height="12"/>
+          <rect x="127" y="184" width="18" height="12"/><rect x="152" y="184" width="18" height="12"/>
+          <rect x="177" y="184" width="18" height="12"/><rect x="202" y="184" width="18" height="12"/>
+          <rect x="127" y="204" width="18" height="12"/><rect x="152" y="204" width="18" height="12"/>
+          <rect x="177" y="204" width="18" height="12"/><rect x="202" y="204" width="18" height="12"/>
+          <rect x="127" y="224" width="18" height="12"/><rect x="152" y="224" width="18" height="12"/>
+          <rect x="177" y="224" width="18" height="12"/><rect x="202" y="224" width="18" height="12"/>
+          <rect x="127" y="244" width="18" height="12"/><rect x="152" y="244" width="18" height="12"/>
+          <rect x="177" y="244" width="18" height="12"/><rect x="202" y="244" width="18" height="12"/>
+          <rect x="127" y="264" width="18" height="12"/><rect x="152" y="264" width="18" height="12"/>
+          <rect x="177" y="264" width="18" height="12"/><rect x="202" y="264" width="18" height="12"/>
+        </g>
+        <!-- 불 켜진 창문 B -->
+        <rect x="152" y="104" width="18" height="12" fill="rgba(255,230,140,0.4)" stroke="rgba(255,220,100,0.55)" stroke-width="1"/>
+        <rect x="202" y="144" width="18" height="12" fill="rgba(255,230,140,0.3)" stroke="rgba(255,220,100,0.45)" stroke-width="1"/>
+        <rect x="127" y="184" width="18" height="12" fill="rgba(255,230,140,0.35)" stroke="rgba(255,220,100,0.5)" stroke-width="1"/>
+        <rect x="177" y="224" width="18" height="12" fill="rgba(255,230,140,0.3)" stroke="rgba(255,220,100,0.4)" stroke-width="1"/>
+        <!-- 레드 포인트 창문 -->
+        <rect x="152" y="64" width="18" height="12" fill="rgba(200,10,30,0.35)" stroke="rgba(200,10,30,0.6)" stroke-width="1"/>
+        <!-- 로비 입구 B -->
+        <rect x="148" y="330" width="50" height="38" stroke="rgba(255,255,255,0.45)" stroke-width="1.5"/>
+        <line x1="173" y1="330" x2="173" y2="368" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
+        <!-- 옥상 B -->
+        <line x1="118" y1="28" x2="228" y2="28" stroke="rgba(255,255,255,0.55)" stroke-width="1.8"/>
+        <rect x="155" y="14" width="16" height="14" stroke="rgba(255,255,255,0.4)" stroke-width="1"/>
+        <line x1="163" y1="14" x2="163" y2="0" stroke="rgba(255,255,255,0.3)" stroke-width="1.2"/>
+        <circle cx="163" cy="0" r="2.5" fill="rgba(255,255,255,0.4)"/>
+
+        <!-- ── 빌딩 C (우측, 중간) ── -->
+        <rect x="272" y="88" width="92" height="280" stroke="url(#fadeUp)" stroke-width="1.5"/>
+        <!-- 창문 격자 C: 3열 × 9행 -->
+        <g stroke="rgba(255,255,255,0.26)" stroke-width="1">
+          <rect x="281" y="104" width="16" height="11"/><rect x="304" y="104" width="16" height="11"/>
+          <rect x="327" y="104" width="16" height="11"/>
+          <rect x="281" y="123" width="16" height="11"/><rect x="304" y="123" width="16" height="11"/>
+          <rect x="327" y="123" width="16" height="11"/>
+          <rect x="281" y="142" width="16" height="11"/><rect x="304" y="142" width="16" height="11"/>
+          <rect x="327" y="142" width="16" height="11"/>
+          <rect x="281" y="161" width="16" height="11"/><rect x="304" y="161" width="16" height="11"/>
+          <rect x="327" y="161" width="16" height="11"/>
+          <rect x="281" y="180" width="16" height="11"/><rect x="304" y="180" width="16" height="11"/>
+          <rect x="327" y="180" width="16" height="11"/>
+          <rect x="281" y="199" width="16" height="11"/><rect x="304" y="199" width="16" height="11"/>
+          <rect x="327" y="199" width="16" height="11"/>
+          <rect x="281" y="218" width="16" height="11"/><rect x="304" y="218" width="16" height="11"/>
+          <rect x="327" y="218" width="16" height="11"/>
+          <rect x="281" y="237" width="16" height="11"/><rect x="304" y="237" width="16" height="11"/>
+          <rect x="327" y="237" width="16" height="11"/>
+          <rect x="281" y="256" width="16" height="11"/><rect x="304" y="256" width="16" height="11"/>
+          <rect x="327" y="256" width="16" height="11"/>
+        </g>
+        <!-- 불 켜진 창문 C -->
+        <rect x="304" y="161" width="16" height="11" fill="rgba(255,230,140,0.38)" stroke="rgba(255,220,100,0.5)" stroke-width="1"/>
+        <rect x="281" y="218" width="16" height="11" fill="rgba(255,230,140,0.28)" stroke="rgba(255,220,100,0.4)" stroke-width="1"/>
+        <!-- 레드 포인트 -->
+        <rect x="327" y="199" width="16" height="11" fill="rgba(200,10,30,0.3)" stroke="rgba(200,10,30,0.55)" stroke-width="1"/>
+        <!-- 옥상 C -->
+        <line x1="272" y1="88" x2="364" y2="88" stroke="rgba(255,255,255,0.5)" stroke-width="1.5"/>
+        <rect x="300" y="76" width="10" height="12" stroke="rgba(255,255,255,0.35)" stroke-width="1"/>
+
+        <!-- ── 빌딩 D (오른쪽 끝, 낮음) ── -->
+        <rect x="388" y="168" width="62" height="200" stroke="url(#fadeUp)" stroke-width="1.3"/>
+        <g stroke="rgba(255,255,255,0.22)" stroke-width="1">
+          <rect x="396" y="182" width="12" height="9"/><rect x="414" y="182" width="12" height="9"/>
+          <rect x="432" y="182" width="12" height="9"/>
+          <rect x="396" y="198" width="12" height="9"/><rect x="414" y="198" width="12" height="9"/>
+          <rect x="432" y="198" width="12" height="9"/>
+          <rect x="396" y="214" width="12" height="9"/><rect x="414" y="214" width="12" height="9"/>
+          <rect x="432" y="214" width="12" height="9"/>
+          <rect x="396" y="230" width="12" height="9"/><rect x="414" y="230" width="12" height="9"/>
+          <rect x="432" y="230" width="12" height="9"/>
+          <rect x="396" y="246" width="12" height="9"/><rect x="414" y="246" width="12" height="9"/>
+          <rect x="432" y="246" width="12" height="9"/>
+          <rect x="396" y="262" width="12" height="9"/><rect x="414" y="262" width="12" height="9"/>
+          <rect x="432" y="262" width="12" height="9"/>
+        </g>
+        <rect x="414" y="230" width="12" height="9" fill="rgba(255,230,140,0.32)" stroke="rgba(255,220,100,0.45)" stroke-width="1"/>
+        <line x1="388" y1="168" x2="450" y2="168" stroke="rgba(255,255,255,0.45)" stroke-width="1.3"/>
+
+        <!-- ── 지면 선 ── -->
+        <line x1="0" y1="368" x2="460" y2="368" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+
+        <!-- ── 나무 실루엣 (지면) ── -->
+        <g stroke="rgba(255,255,255,0.22)" stroke-width="1">
+          <!-- 나무 1 -->
+          <line x1="98" y1="368" x2="98" y2="340"/>
+          <ellipse cx="98" cy="332" rx="10" ry="12"/>
+          <!-- 나무 2 -->
+          <line x1="108" y1="368" x2="108" y2="345"/>
+          <ellipse cx="108" cy="337" rx="8" ry="10"/>
+          <!-- 나무 3 -->
+          <line x1="246" y1="368" x2="246" y2="338"/>
+          <ellipse cx="246" cy="330" rx="11" ry="13"/>
+          <!-- 나무 4 -->
+          <line x1="258" y1="368" x2="258" y2="344"/>
+          <ellipse cx="258" cy="337" rx="8" ry="9"/>
+          <!-- 나무 5 -->
+          <line x1="374" y1="368" x2="374" y2="342"/>
+          <ellipse cx="374" cy="334" rx="9" ry="11"/>
+        </g>
+
+        <!-- ── 달 / 별 (분위기) ── -->
+        <circle cx="424" cy="24" r="18" stroke="rgba(255,255,255,0.18)" stroke-width="1.5"/>
+        <circle cx="424" cy="24" r="13" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+        <circle cx="56" cy="50" r="2" fill="rgba(255,255,255,0.3)"/>
+        <circle cx="82" cy="30" r="1.5" fill="rgba(255,255,255,0.25)"/>
+        <circle cx="260" cy="14" r="1.5" fill="rgba(255,255,255,0.2)"/>
+        <circle cx="340" cy="44" r="1" fill="rgba(255,255,255,0.25)"/>
+        <circle cx="400" cy="58" r="1" fill="rgba(255,255,255,0.2)"/>
+      </svg>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== 혜택 ===== -->
+<section class="section" id="benefit">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-tag">PURCHASE BENEFIT</span>
+      <h2>입주 고객 구매 혜택</h2>
+    </div>
+
+    <!-- 혜택 1 서브타이틀 -->
+    <div class="benefit-subtitle">
+      <span class="benefit-subtitle-num">혜택 1</span>
+      <span class="benefit-subtitle-text">구매 금액 구간별 혜택</span>
+    </div>
+    <div class="benefit-grid">
+      <div class="benefit-card">
+        <div class="benefit-num">BENEFIT 01</div>
+        <div class="benefit-title">300만원 이상 구매 시</div>
+        <div class="benefit-value">15<small>만원</small></div>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-num">BENEFIT 02</div>
+        <div class="benefit-title">500만원 이상 구매 시</div>
+        <div class="benefit-value">30<small>만원</small></div>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-num">BENEFIT 03</div>
+        <div class="benefit-title">700만원 이상 구매 시</div>
+        <div class="benefit-value">40<small>만원</small></div>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-num">BENEFIT 04</div>
+        <div class="benefit-title">1,000만원 이상 구매 시</div>
+        <div class="benefit-value">80<small>만원</small></div>
+      </div>
+    </div>
+
+    <!-- 혜택 2 서브타이틀 -->
+    <div class="benefit-subtitle" style="margin-top:48px;">
+      <span class="benefit-subtitle-num">혜택 2</span>
+      <span class="benefit-subtitle-text">가구 + LG전자 가전 함께 구매 혜택</span>
+    </div>
+    <div class="collab-banner">
+      <div>
+        <div class="collab-badge">FURNITURE × APPLIANCE</div>
+        <div class="collab-title">일룸 가구 + <span>LG전자</span> 가전<br>함께 구매하면 추가 혜택</div>
+        <div class="collab-cond">
+          LG 베스트샵에서 가전 <strong style="color:#fff;">50만원 이상</strong> 구매 후 일룸에서 구매 시 포인트 추가 증정<br>
+          오프라인 매장 전용 · 통합회원 한정 · 수령 익월 말일 지급
+        </div>
+      </div>
+      <div class="collab-tiers">
+        <div class="collab-tier">
+          <div class="collab-tier-label">300만원 이상</div>
+          <div class="collab-tier-amount">3<small>만원</small></div>
+        </div>
+        <div class="collab-tier">
+          <div class="collab-tier-label">500만원 이상</div>
+          <div class="collab-tier-amount">5<small>만원</small></div>
+        </div>
+        <div class="collab-tier">
+          <div class="collab-tier-label">700만원 이상</div>
+          <div class="collab-tier-amount">7<small>만원</small></div>
+        </div>
+        <div class="collab-tier">
+          <div class="collab-tier-label">1,000만원 이상</div>
+          <div class="collab-tier-amount">10<small>만원</small></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 공통 지급 안내 카드 -->
+    <div class="point-guide-card">
+      <div class="point-guide-title">프로모션 혜택 <strong>지급 안내</strong></div>
+      <div class="point-guide-sub">3가지 포인트 중 나에게 맞는 적립 혜택으로 선택하세요!</div>
+      <div class="point-logos">
+        <img src="npay.png" alt="네이버페이" style="height:36px; width:auto; display:block;">
+        <div class="point-logo-divider"></div>
+        <img src="lpoint.png" alt="L.POINT" style="height:36px; width:auto; display:block;">
+        <div class="point-logo-divider"></div>
+        <img src="ssgpay.png" alt="SSG PAY" style="height:36px; width:auto; display:block;">
+      </div>
+      <div class="point-guide-desc">
+        네이버 포인트 / L.POINT / SSG 머니 중 선택이 가능합니다.<br>
+        포인트는 제품 배송일 기준으로 <strong>익월 말일 지급</strong> 예정입니다.
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== 대상 아파트 ===== -->
+<section class="section section-bg" id="apartments">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-tag">TARGET APARTMENTS</span>
+      <h2>일룸 입주 혜택 대상 아파트</h2>
+      <p>일룸에서 제공하는 입주 혜택을 받으실 수 있는 대상 아파트를 월별로 확인하세요.</p>
+    </div>
+
+    <!-- 월 탭 -->
+    <div class="month-tabs" id="monthTabs">
+      <button class="month-tab past" data-month="3">3월</button>
+      <button class="month-tab past" data-month="4">4월</button>
+      <button class="month-tab active" data-month="5">5월</button>
+      <button class="month-tab" data-month="6">6월</button>
+      <button class="month-tab" data-month="7">7월</button>
+      <button class="month-tab" data-month="8">8월</button>
+      <button class="month-tab" data-month="9">9월</button>
+    </div>
+
+    <!-- 월별 패널 -->
+    <div id="aptPanels"></div>
+  </div>
+</section>
+
+<!-- ===== 공동구매 ===== -->
+<section class="section" id="groupbuy">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-tag">GROUP BUY</span>
+      <h2>입주 아파트 단체 구매 혜택</h2>
+      <p>같은 아파트 이웃과 함께할수록 더 커지는 혜택, 카카오톡 단체방에서 확인하세요.</p>
+    </div>
+
+    <!-- 안내 박스 -->
+    <div class="info-box" style="margin-bottom:28px;">
+      단체 구매 혜택은 아파트별 운영 일정에 따라 순차적으로 확대해 나가고 있습니다. 내 아파트의 참여 일정 및 혜택 내용은 <strong>담당 대리점에 문의해 주시면 친절히 안내해 드리겠습니다.</strong>
+    </div>
+
+    <!-- 혜택 설명 -->
+    <div style="display:grid; grid-template-columns: repeat(3,1fr); gap:16px; margin-bottom:32px;">
+      <div style="background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:24px 20px; text-align:center;">
+        <div style="font-size:32px; margin-bottom:12px;">💬</div>
+        <div style="font-size:14px; font-weight:700; margin-bottom:8px;">카카오톡 단체방 참여</div>
+        <div style="font-size:13px; color:var(--muted); line-height:1.6;">아파트별 단체방에 입장해 이웃과 함께 구매에 참여하세요.</div>
+      </div>
+      <div style="background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:24px 20px; text-align:center;">
+        <div style="font-size:32px; margin-bottom:12px;">👥</div>
+        <div style="font-size:14px; font-weight:700; margin-bottom:8px;">참여 세대 많을수록 ↑</div>
+        <div style="font-size:13px; color:var(--muted); line-height:1.6;">함께 구매하는 세대가 늘어날수록 추가 혜택이 더욱 커집니다.</div>
+      </div>
+      <div style="background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:24px 20px; text-align:center;">
+        <div style="font-size:32px; margin-bottom:12px;">🎁</div>
+        <div style="font-size:14px; font-weight:700; margin-bottom:8px; color:var(--text);">혜택 문의</div>
+        <div style="font-size:13px; color:var(--muted); line-height:1.6;">상세 혜택은 아파트마다 다릅니다.<br>단체방 또는 담당 대리점에 문의해 주세요.</div>
+      </div>
+    </div>
+
+    <!-- 현재 운영 중인 아파트 -->
+    <div style="margin-bottom:14px; font-size:14px; font-weight:700; color:var(--text);">현재 운영 중인 단체 구매 아파트</div>
+    <div class="apt-grid">
+      <a class="apt-item" href="https://open.kakao.com/o/gDdo9Eji" target="_blank" rel="noopener"
+         style="flex-direction:column; align-items:stretch; gap:0; padding:0; overflow:hidden;">
+        <div style="padding:18px 20px 14px;">
+          <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
+            <span style="background:#FEE500; color:#3C1E1E; font-size:11px; font-weight:700; padding:3px 9px; border-radius:2px; white-space:nowrap;">
+              카카오톡 단체방
+            </span>
+            <span style="font-size:11px; color:var(--muted);">운영 중</span>
+          </div>
+          <div class="apt-name">한화포레나 월평공원</div>
+          <div class="apt-label" style="margin-top:4px;">대전 서구 · 2026년 5월 입주</div>
+          <div class="apt-label" style="margin-top:2px;">담당 매장 · 서대전점, 대전둔산점</div>
+        </div>
+        <div style="background:#FEE500; padding:11px 20px; display:flex; align-items:center; justify-content:center; gap:8px;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="#3C1E1E">
+            <path d="M12 2C6.48 2 2 5.92 2 10.72c0 3.04 1.76 5.72 4.44 7.36L5.5 21.5l3.96-2.1c.82.18 1.67.28 2.54.28 5.52 0 10-3.92 10-8.96S17.52 2 12 2z"/>
+          </svg>
+          <span style="font-size:13px; font-weight:700; color:#3C1E1E;">단체방 입장하기</span>
+          <span style="font-size:14px; color:#3C1E1E;">›</span>
+        </div>
+      </a>
+      <a class="apt-item" href="https://open.kakao.com/o/gcsEGTui" target="_blank" rel="noopener"
+         style="flex-direction:column; align-items:stretch; gap:0; padding:0; overflow:hidden;">
+        <div style="padding:18px 20px 14px;">
+          <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
+            <span style="background:#FEE500; color:#3C1E1E; font-size:11px; font-weight:700; padding:3px 9px; border-radius:2px; white-space:nowrap;">
+              카카오톡 단체방
+            </span>
+            <span style="font-size:11px; color:var(--muted);">운영 중</span>
+          </div>
+          <div class="apt-name">도안우미린트리쉐이드</div>
+          <div class="apt-label" style="margin-top:4px;">대전 유성구 · 2026년 7월 입주</div>
+          <div class="apt-label" style="margin-top:2px;">담당 매장 · 대전둔산점, 유성NC점</div>
+        </div>
+        <div style="background:#FEE500; padding:11px 20px; display:flex; align-items:center; justify-content:center; gap:8px;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="#3C1E1E">
+            <path d="M12 2C6.48 2 2 5.92 2 10.72c0 3.04 1.76 5.72 4.44 7.36L5.5 21.5l3.96-2.1c.82.18 1.67.28 2.54.28 5.52 0 10-3.92 10-8.96S17.52 2 12 2z"/>
+          </svg>
+          <span style="font-size:13px; font-weight:700; color:#3C1E1E;">단체방 입장하기</span>
+          <span style="font-size:14px; color:#3C1E1E;">›</span>
+        </div>
+      </a>
+    </div>
+    <p style="margin-top:14px; font-size:12px; color:var(--muted);">※ 단체 구매 운영 아파트는 순차적으로 업데이트됩니다.</p>
+  </div>
+</section>
+
+<!-- ===== 후기 프로모션 ===== -->
+<section class="section section-bg" id="review">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-tag">REVIEW EVENT</span>
+      <h2>구매후기 프로모션</h2>
+      <p>입주카페에 구매 후기를 남기고 증빙해 주시면 리워드를 드립니다.</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step-item">
+        <div class="step-num">1</div>
+        <div class="step-content"><h3>입주카페에 포토후기 작성</h3><p>해당 아파트 입주카페에 구매 후기를 업로드해 주세요.</p></div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">2</div>
+        <div class="step-content"><h3>필수 항목 포함</h3><p>계약 매장명, 상담·제품 사진, 구매 제품명(또는 견적서 캡처)을 포함해 주세요.</p></div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">3</div>
+        <div class="step-content"><h3>이벤트 응모 후 리워드 수령</h3><p>후기 작성 후 아래 응모 버튼을 통해 신청해 주시면 확인 후 리워드를 지급해 드립니다.</p></div>
+      </div>
+    </div>
+    <div class="reward-grid">
+      <div class="reward-card">
+        <h4>후기 리워드</h4>
+        <ul>
+          <li>입주카페 후기 작성 및 증빙 시 — 모바일 상품권 1만원</li>
+          <li>베스트 후기 선정 시 — 추가 상품권 3만원</li>
+        </ul>
+      </div>
+      <div class="reward-card">
+        <h4>유의사항</h4>
+        <ul>
+          <li>리워드는 입주카페 후기 작성 후 이벤트 응모 버튼을 통해 신청해 주시면 확인 후 지급됩니다.</li>
+          <li>리워드는 조건 충족 시 제공되며 운영 정책에 따라 변경될 수 있습니다.</li>
+          <li>자세한 내용은 참여 매장·담당자를 통해 안내됩니다.</li>
+        </ul>
+      </div>
+    </div>
+    <div style="margin-top:24px;">
+      <button class="btn btn-primary" type="button" onclick="alert('후기 응모 폼은 추후 연결됩니다.')">구매후기 이벤트 응모하기</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 신청하기 ===== -->
+<section class="section" id="apply" style="background: var(--text);">
+  <div class="wrap">
+    <div style="display:flex; align-items:center; justify-content:space-between; gap:32px; flex-wrap:wrap;">
+      <div>
+        <div style="font-family:'Montserrat',sans-serif; font-size:11px; font-weight:600; letter-spacing:0.15em; color:var(--red); margin-bottom:12px;">APPLY NOW</div>
+        <h2 style="font-size:clamp(20px,2.5vw,28px); font-weight:700; color:#fff; letter-spacing:-0.03em; margin-bottom:10px;">입주 아파트 대상 프로모션 신청하기</h2>
+        <p style="font-size:14px; color:rgba(255,255,255,0.55); line-height:1.8; max-width:520px;">
+          일룸 공식몰에서 구매하신 고객님은 아래 버튼을 통해 직접 신청해 주세요.<br>
+          <span style="color:rgba(255,255,255,0.35); font-size:13px;">오프라인 매장 구매 고객님은 매장에서 신청을 도와드립니다.</span>
+        </p>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:12px; align-items:flex-start;">
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSd-J-1wgS6yIA2DGcaLdk3Kg5X0yiR-SUSnIvIx8EJpQaC3xA/viewform"
+           target="_blank" rel="noopener"
+           class="btn btn-primary"
+           style="padding:16px 36px; font-size:15px; white-space:nowrap;">
+          프로모션 신청하기 →
+        </a>
+        <p style="font-size:12px; color:rgba(255,255,255,0.3); margin:0;">구매 완료 후 신청해 주세요 · 구매 전 신청 시 혜택 미적용</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 지급 안내 ===== -->
+<section class="section" id="notice">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-tag">NOTICE</span>
+      <h2>프로모션 혜택 지급 안내</h2>
+      <p>혜택 적용 기준·지급 시점·유의사항을 꼭 확인해 주세요.</p>
+    </div>
+    <ul class="notice-list">
+      <li>본 프로모션은 <strong>통합회원 전용</strong>이며, 오프라인 매장 및 일룸 공식몰에 한하여 진행됩니다.</li>
+      <li><strong>500세대 이상 신규 아파트</strong>이면서, 공식 입주월 기준 <strong>6개월 이내 구매</strong> 및 <strong>9개월 이내 시공 완료</strong> 시 혜택 적용 대상이 됩니다.</li>
+      <li>혜택은 <strong>구매 후 신청폼을 작성</strong>한 경우에 한해 인정됩니다. 구매 전 작성 시 인정되지 않으며, 구매 취소 시 혜택은 제공되지 않습니다.</li>
+      <li>혜택 기준은 <strong>제품 구매 가격</strong>으로 산정되며, 추가 배송비·시공비는 합산 금액에 포함되지 않습니다.</li>
+      <li>동일 주소에 한해, 최초 제품 수령 후 <strong>15일 이내</strong> 추가 구매분은 금액 합산이 가능합니다.</li>
+      <li>결제일 기준 <strong>3개월 이내 제품을 수령</strong>하셔야 혜택이 적용됩니다.</li>
+      <li>아울렛 제품, 침대프레임+헤이븐 매트리스 반값 제품, 쿠시노 혜택 제품 등 <strong>이미 프로모션가가 적용된 제품</strong>의 구매 금액은 혜택 합산 시 포함되지 않습니다.</li>
+      <li>혜택(포인트)은 <strong>제품 수령일 기준 익월 말일</strong>에 구매 시 등록한 핸드폰 번호로 안내 드립니다.</li>
+      <li>적립 포인트는 <strong>안내 문자 수신일로부터 6개월</strong> 이내 사용하지 않을 경우 소멸되며, 소멸된 포인트는 재발급되지 않습니다.</li>
+      <li>본 프로모션은 동기간 진행되는 <strong>타 프로모션과 중복 적용되지 않습니다.</strong></li>
+      <li>신청 정상 처리 여부 안내는 별도로 진행되지 않으니 오기입이 없도록 주의해 주세요. 문의는 <strong>일룸 고객센터(1577-5670)</strong> 또는 구매 매장으로 연락해 주세요.</li>
+      <li>본 프로모션은 당사 사정에 따라 예고 없이 변경·조기 종료될 수 있습니다.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section class="section section-bg" id="faq">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-tag">FAQ</span>
+      <h2>자주 묻는 질문</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-btn" type="button">
+          <div class="faq-q"><span class="faq-q-mark">Q</span><span class="faq-q-text">입주 혜택을 받을 수 있는 조건이 무엇인가요?</span></div>
+          <div class="faq-icon">+</div>
+        </button>
+        <div class="faq-answer"><div class="faq-answer-inner">500세대 이상 신규 아파트에 입주하시는 통합회원이라면 혜택을 받으실 수 있습니다. 공식 입주월 기준 6개월 이내에 구매하시고, 9개월 이내에 시공을 완료하셔야 합니다.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-btn" type="button">
+          <div class="faq-q"><span class="faq-q-mark">Q</span><span class="faq-q-text">신청폼은 언제 작성해야 하나요?</span></div>
+          <div class="faq-icon">+</div>
+        </button>
+        <div class="faq-answer"><div class="faq-answer-inner">반드시 <strong>구매 후</strong>에 신청폼을 작성해 주세요. 구매 전에 작성하시면 혜택이 인정되지 않습니다. 또한 오기입이 발생해도 별도 안내가 없으니 신중하게 작성해 주시기 바랍니다.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-btn" type="button">
+          <div class="faq-q"><span class="faq-q-mark">Q</span><span class="faq-q-text">추가 구매도 혜택 금액에 합산되나요?</span></div>
+          <div class="faq-icon">+</div>
+        </button>
+        <div class="faq-answer"><div class="faq-answer-inner">네, 동일 주소에 한해 최초 제품 수령 후 15일 이내 추가 구매하신 금액은 합산이 가능합니다. 단, 추가 배송비·시공비는 합산 금액에 포함되지 않습니다.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-btn" type="button">
+          <div class="faq-q"><span class="faq-q-mark">Q</span><span class="faq-q-text">혜택 적용이 제외되는 제품이 있나요?</span></div>
+          <div class="faq-icon">+</div>
+        </button>
+        <div class="faq-answer"><div class="faq-answer-inner">아울렛 제품, 침대프레임+헤이븐 매트리스 반값 제품, 쿠시노 혜택 제품 등 이미 프로모션가가 적용된 제품의 구매 금액은 혜택 합산 시 포함되지 않습니다.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-btn" type="button">
+          <div class="faq-q"><span class="faq-q-mark">Q</span><span class="faq-q-text">포인트는 언제, 어떻게 지급되나요?</span></div>
+          <div class="faq-icon">+</div>
+        </button>
+        <div class="faq-answer"><div class="faq-answer-inner">제품 수령일 기준 익월 말일에 구매 시 등록한 핸드폰 번호로 안내 드립니다. 포인트는 안내 문자 수신일로부터 6개월 이내 사용하지 않으시면 자동 소멸되며, 소멸된 포인트는 재발급되지 않으니 기한 내 사용해 주세요.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-btn" type="button">
+          <div class="faq-q"><span class="faq-q-mark">Q</span><span class="faq-q-text">결제 후 제품 수령까지 기한이 있나요?</span></div>
+          <div class="faq-icon">+</div>
+        </button>
+        <div class="faq-answer"><div class="faq-answer-inner">네, 결제일 기준 3개월 이내에 제품을 수령하셔야 혜택이 적용됩니다. 기한을 초과할 경우 혜택 적용이 어려울 수 있으니 주의해 주세요.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-btn" type="button">
+          <div class="faq-q"><span class="faq-q-mark">Q</span><span class="faq-q-text">다른 할인 행사나 프로모션과 중복 적용이 되나요?</span></div>
+          <div class="faq-icon">+</div>
+        </button>
+        <div class="faq-answer"><div class="faq-answer-inner">동기간 진행되는 타 프로모션과는 중복 적용되지 않습니다. 단, 메인 프로모션에 한해 중복이 가능한 경우가 있으니 구매 매장에 문의해 주세요.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-btn" type="button">
+          <div class="faq-q"><span class="faq-q-mark">Q</span><span class="faq-q-text">LG전자 가전과 일룸 가구를 함께 구매하면 어떤 혜택이 있나요?</span></div>
+          <div class="faq-icon">+</div>
+        </button>
+        <div class="faq-answer"><div class="faq-answer-inner">LG 베스트샵에서 가전을 50만원 이상 구매하고 일룸에서 가구를 구매하시면 구매 금액에 따라 포인트(네이버페이 포인트·L.포인트·SSG머니 중 1가지 선택)를 추가로 드립니다. 300만원 3만원 / 500만원 5만원 / 700만원 7만원 / 1,000만원 이상 10만원이 지급됩니다. 오프라인 매장 전용이며 통합회원에 한해 적용됩니다.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-btn" type="button">
+          <div class="faq-q"><span class="faq-q-mark">Q</span><span class="faq-q-text">혜택 관련 문의는 어디에 하면 되나요?</span></div>
+          <div class="faq-icon">+</div>
+        </button>
+        <div class="faq-answer"><div class="faq-answer-inner">일룸 고객센터(☎ 1577-5670, 평일 9:30~17:30 / 점심 12:30~13:30) 또는 구매하신 매장에 직접 문의해 주시면 친절히 안내해 드리겠습니다.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-logo">
+          <img src="iloom/iloom LOGO_Black, White/iloom_LOGO_Black, White_RGB(웹)-1.png" alt="iloom">
+        </div>
+        <div class="footer-links" style="margin-top:14px;">
+          <a href="https://www.iloom.com/policy/termsOfUse.do" target="_blank">이용약관</a>
+          <a href="https://www.iloom.com/policy/privacy.do" target="_blank" style="color:rgba(255,255,255,0.8); font-weight:700;">개인정보 처리방침</a>
+          <a href="#" target="_blank">윤리신고센터</a>
+          <a href="https://cs.iloom.com" target="_blank">서비스센터</a>
+        </div>
+        <div style="margin-top:14px; line-height:2;">
+          <span>(주)일룸 | 대표이사: 정보은 | 개인정보보호 책임자: 정보은</span><br>
+          <span>서울시 송파구 오금로 311 (오금동45-1)</span><br>
+          <span>사업자등록번호: 215-86-93600 | 통신판매업신고: 2009-서울송파-0069호</span><br>
+          <span>호스팅 서비스사업자: (주)일룸</span>
+        </div>
+        <div style="margin-top:12px;">Copyright (c) 2018 iloom Inc. All rights reserved.</div>
+      </div>
+      <div style="text-align:right; flex-shrink:0;">
+        <div style="font-size:13px; color:rgba(255,255,255,0.7); margin-bottom:6px;">고객센터</div>
+        <div style="font-family:'Montserrat',sans-serif; font-size:24px; font-weight:700; color:#fff; letter-spacing:-0.02em;">1577-5670</div>
+        <div style="margin-top:8px; font-size:12px; line-height:1.8;">
+          평일 09:30 ~ 17:30<br>
+          점심 12:30 ~ 13:30<br>
+          A/S 상담 09:30 ~ 12:30
+        </div>
+        <div style="margin-top:12px; font-size:11px; color:rgba(255,255,255,0.25);">본 페이지는 내부 검토용 시안입니다.</div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ===== 아파트 데이터 =====
+  const aptData = {
+    3: [
+      {apt:"힐스테이트평택화양", sido:"경기", sigun:"평택", households:1571},
+      {apt:"주안센트럴파라곤", sido:"인천", sigun:"미추홀구", households:1321},
+      {apt:"구리역롯데캐슬시그니처", sido:"경기", sigun:"구리", households:1180},
+      {apt:"두산위브더제니스센트럴원주", sido:"강원", sigun:"원주", households:1167},
+      {apt:"지제역반도체밸리제일풍경채2블록", sido:"경기", sigun:"평택", households:1152},
+      {apt:"에코델타시티대성베르힐", sido:"부산", sigun:"강서구", households:1120},
+      {apt:"힐스테이트모종블랑루체", sido:"충남", sigun:"아산", households:1060},
+      {apt:"달서푸르지오시그니처", sido:"대구", sigun:"달서구", households:993},
+      {apt:"운정자이시그니처", sido:"경기", sigun:"파주", households:988},
+      {apt:"제일풍경채의왕고천", sido:"경기", sigun:"의왕", households:900},
+      {apt:"한양수자인 디에스틴", sido:"인천", sigun:"서구", households:702},
+      {apt:"검단신도시AB19블록호반써밋", sido:"인천", sigun:"서구", households:856},
+      {apt:"e편한세상삼천포오션프라임", sido:"경남", sigun:"사천", households:677},
+      {apt:"해링턴플레이스진사2BL", sido:"경기", sigun:"안성", households:637},
+      {apt:"군산한라비발디더프라임", sido:"전북", sigun:"군산", households:633},
+      {apt:"영등포자이디그니티", sido:"서울", sigun:"영등포", households:539}
+    ],
+    4: [
+      {apt:"힐스테이트 회룡역 파크뷰", sido:"경기도", sigun:"의정부", households:1816},
+      {apt:"대명자이그랜드시티", sido:"대구", sigun:"남구", households:2023},
+      {apt:"더파크비스타데시앙", sido:"경기", sigun:"광주", households:1690},
+      {apt:"운암자이포레나퍼스티체2단지", sido:"광주", sigun:"북구", households:1486},
+      {apt:"오산세교파라곤", sido:"경기", sigun:"오산", households:1068},
+      {apt:"운암자이포레나퍼스티체1단지", sido:"광주", sigun:"북구", households:998},
+      {apt:"청주동일하이빌파크레인2단지", sido:"충북", sigun:"청주", households:800},
+      {apt:"청량리롯데캐슬하이루체", sido:"서울", sigun:"동대문", households:761},
+      {apt:"운암자이포레나퍼스티체3단지", sido:"광주", sigun:"북구", households:730},
+      {apt:"중앙하이츠장항", sido:"경기도", sigun:"일산동구", households:650},
+      {apt:"고양장항A-2BL 신혼희망타운", sido:"경기", sigun:"고양", households:650},
+      {apt:"포레나인천학익", sido:"인천", sigun:"미추홀", households:562},
+      {apt:"영종오션파크모아엘가그랑데", sido:"인천", sigun:"중구", households:560},
+      {apt:"벤처밸리푸르지오", sido:"대구", sigun:"동구", households:540},
+      {apt:"우정동한양립스더센트럴", sido:"울산", sigun:"중구", households:531}
+    ],
+    5: [
+      {apt:"학산한신더휴엘리트파크", sido:"경북", sigun:"포항", households:1455},
+      {apt:"포항자이애서턴", sido:"경북", sigun:"포항", households:1433},
+      {apt:"창원롯데캐슬포레스트1BL", sido:"경남", sigun:"창원", households:967},
+      {apt:"힐스테이트속초", sido:"강원", sigun:"속초", households:925},
+      {apt:"월명공원한라비발디온더파크", sido:"충북", sigun:"청주", households:874},
+      {apt:"군산경남아너스빌디오션", sido:"전북", sigun:"군산", households:873},
+      {apt:"봉담중흥S-클래스센트럴에듀", sido:"경기", sigun:"화성", households:806},
+      {apt:"루원시티 서한이다음", sido:"인천", sigun:"서구", households:801},
+      {apt:"교대역모아엘가그랑데", sido:"광주", sigun:"동구", households:815},
+      {apt:"인천검단신도시디에트르더에듀(AA20BL)", sido:"인천", sigun:"서구", households:781},
+      {apt:"한화포레나대전월평공원2단지", sido:"대전", sigun:"서구", households:690},
+      {apt:"한화포레나대전월평공원1단지", sido:"대전", sigun:"서구", households:659},
+      {apt:"시화MTV푸르지오디오션", sido:"경기", sigun:"시흥", households:584}
+    ],
+    6: [
+      {apt:"인덕원퍼스비엘", sido:"경기", sigun:"의왕", households:2180},
+      {apt:"드파인광안", sido:"부산", sigun:"수영구", households:1233},
+      {apt:"e편한세상 시흥더블스퀘어", sido:"경기도", sigun:"시흥", households:1026},
+      {apt:"오산세교2지구A-13블록호반써밋", sido:"경기", sigun:"오산", households:1030},
+      {apt:"호반써밋라프리미어", sido:"경기도", sigun:"오산", households:1030},
+      {apt:"원주자이센트로", sido:"강원", sigun:"원주", households:970},
+      {apt:"광주송정중흥S-클래스파크뷰", sido:"경기", sigun:"광주", households:840},
+      {apt:"이천중리우미린어반퍼스트", sido:"경기", sigun:"이천", households:785},
+      {apt:"롯데캐슬인피니엘", sido:"부산", sigun:"남구", households:715},
+      {apt:"칸타빌더스위트", sido:"인천", sigun:"서구", households:625},
+      {apt:"운정신도시푸르지오더스마트", sido:"경기도", sigun:"파주", households:552}
+    ],
+    7: [
+      {apt:"도안우미린트리쉐이드", sido:"대전", sigun:"유성구", households:1754},
+      {apt:"평택화양서희스타힐스센트럴파크", sido:"경기", sigun:"평택", households:1554},
+      {apt:"e편한세상검단웰카운티", sido:"인천", sigun:"서구", households:1458},
+      {apt:"부산에코델타시티디에트르더퍼스트", sido:"부산", sigun:"강서구", households:972},
+      {apt:"힐스테이트이천역1단지", sido:"경기", sigun:"이천", households:937},
+      {apt:"힐스테이트이천역2단지", sido:"경기", sigun:"이천", households:885},
+      {apt:"e편한세상제물포역파크메종", sido:"인천", sigun:"미추홀", households:736},
+      {apt:"검단e편한세상에코비스타", sido:"인천", sigun:"서구", households:732},
+      {apt:"복대자이더스카이", sido:"충북", sigun:"청주", households:715},
+      {apt:"동탄신도시금강펜테리움7차센트럴파크", sido:"경기", sigun:"화성", households:662},
+      {apt:"파주운정3지구 A22블록", sido:"경기", sigun:"파주", households:642},
+      {apt:"광주선운2지구예다음", sido:"광주", sigun:"광산구", households:554}
+    ],
+    8: [
+      {apt:"매교역팰루시드", sido:"경기", sigun:"수원", households:2178},
+      {apt:"반포 래미안 트리니원", sido:"서울", sigun:"서초구", households:2091},
+      {apt:"평택 브레인시티 대광로제비앙모아엘가", sido:"경기", sigun:"평택", households:1700},
+      {apt:"탕정푸르지오리버파크", sido:"충남", sigun:"아산", households:1626},
+      {apt:"춘천레이크시티아이파크", sido:"강원", sigun:"춘천", households:874},
+      {apt:"강릉오션시티아이파크", sido:"강원", sigun:"강릉", households:794},
+      {apt:"위파크더센트럴", sido:"광주", sigun:"서구", households:695},
+      {apt:"해링턴플레이스테크노폴리스", sido:"충북", sigun:"청주", households:602},
+      {apt:"이천자이더리체", sido:"경기", sigun:"이천", households:558}
+    ],
+    9: [
+      {apt:"DH 방배아파트", sido:"서울", sigun:"서초구", households:3064},
+      {apt:"오송역현대힐스테이트", sido:"충북", sigun:"청주", households:2094},
+      {apt:"창원 센트럴 아이파크", sido:"경상남도", sigun:"창원", households:1509},
+      {apt:"송내역푸르지오센트비엔", sido:"경기", sigun:"부천", households:1045},
+      {apt:"e편한세상신곡시그니처뷰", sido:"경기", sigun:"의정부", households:815},
+      {apt:"회천중앙역 대광로제비앙", sido:"경기", sigun:"양주", households:621},
+      {apt:"강릉모아미래도오션리버", sido:"강원", sigun:"강릉", households:561},
+      {apt:"춘천금호어울림더퍼스트", sido:"강원", sigun:"춘천", households:543}
+    ]
+  };
+
+  function renderAptPanels() {
+    const container = document.getElementById('aptPanels');
+    if (!container) return;
+    container.innerHTML = '';
+    Object.entries(aptData).forEach(([month, list]) => {
+      const panel = document.createElement('div');
+      panel.className = 'apt-panel' + (month === '5' ? ' active' : '');
+      panel.dataset.month = month;
+      const sorted = [...list].sort((a,b) => b.households - a.households);
+      panel.innerHTML = `
+        <div class="apt-count-bar">
+          <span>2026년 <strong>${month}월</strong> 입주 혜택 대상 아파트</span>
+          <span>총 <strong>${sorted.length}개</strong> 단지</span>
+        </div>
+        <div class="apt-card-grid">
+          ${sorted.map(a => `
+            <div class="apt-card">
+              <div class="apt-card-name">${a.apt}</div>
+              <div class="apt-card-loc">${a.sido} ${a.sigun}</div>
+              <div class="apt-card-footer">
+                <span class="apt-card-badge">${a.households.toLocaleString()}세대</span>
+                <span class="apt-card-tag">입주 혜택 대상</span>
+              </div>
+            </div>`).join('')}
+        </div>`;
+      container.appendChild(panel);
+    });
+  }
+
+  renderAptPanels();
+
+  document.getElementById('monthTabs').addEventListener('click', e => {
+    const btn = e.target.closest('.month-tab');
+    if (!btn) return;
+    document.querySelectorAll('.month-tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+    const m = btn.dataset.month;
+    document.querySelectorAll('.apt-panel').forEach(p => {
+      p.classList.toggle('active', p.dataset.month === m);
+    });
+  });
+
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const id = a.getAttribute('href');
+      if (!id || id === '#') return;
+      const el = document.querySelector(id);
+      if (!el) return;
+      e.preventDefault();
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+  document.querySelectorAll('.faq-item').forEach(item => {
+    item.querySelector('.faq-btn').addEventListener('click', () => {
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    });
+  });
+</script>
+</body>
+</html>
